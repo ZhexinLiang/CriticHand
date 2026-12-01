@@ -21,12 +21,20 @@
     </h4>
 </div>
 
+<img src="assets/teaser.png" width="100%">
+
 <strong>CriticHand adapts a released 3D hand model to a new domain from unlabeled video alone: a frozen video diffusion model (Wan2.2-Fun-A14B-Control) judges whether the video's hands can be regenerated from the depth of the predicted hands, and only the output head of the hand model is trained.</strong>
 
 </div>
 
 ## :mega: Updates
 - **2026.12**: Training code released.
+
+## :mag: Overview
+
+<img src="assets/pipeline.png" width="100%">
+
+A released hand model predicts MANO hands for every frame of an unlabeled video. Their rendered depth, composited over a hand-free scene depth (DA3 depth with the hands removed using SAM), forms the control video. A frozen controllable video diffusion model regenerates the masked hand regions of the video under this control; its flow-matching loss, weighted toward the hands, is back-propagated through the frozen model, its VAE encoder and the renderer into the trainable head of the hand model.
 
 ## :desktop_computer: Requirements
 
