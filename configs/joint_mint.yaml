@@ -1,0 +1,58 @@
+# CriticHand: joint, MINT, lambda_GT = 1 (Tab. 1)
+# ${VAR}: environment variables (README). Paths without a variable are relative to the repository root.
+model: mint
+mint_released_ckpt: ${CKPT_ROOT}/mint/model.safetensors                 # released MINT (heads = initialization and teacher)
+train_json: splits/train_egodemo_1h.json
+prompt: First-person video from a head-mounted camera. A person's two bare hands work at a table, picking up and manipulating small objects. Realistic indoor scene, natural lighting, natural skin tone, steady camera, sharp details.
+a14b:                                           # the frozen critic
+  model_dir: ${CKPT_ROOT}/Wan2.2-Fun-A14B-Control
+  config_path: config/wan2.2/wan_civitai_i2v.yaml   # inside VideoX-Fun
+  expert: high
+  t_range: [940, 1000]
+  grad_checkpointing: true
+inpaint:                                        # critic mask m: SAM box enlarged by pad_frac x its size + pad_px
+  pad_frac: 0.8
+  pad_px: 32
+scene_depth:                                    # frozen per-window conditioning
+  sam_dir: ${WORK_ROOT}/sam                     # tools/prepare_sam_masks.py
+  da3_dir: ${WORK_ROOT}/da3                     # tools/prepare_da3_depth.py
+  dil: 25                                       # hole of the hand-free scene: SAM dilated 25 px
+  p2_scale: 1.0
+fm_hand_weight:                                 # W: 1 on the hand cells (SAM dilated 15 px), 0.2 on the rest of m
+  dil: 15
+  rest_w: 0.2
+fm_weight: 1.0
+missed_hand:                                    # L_att, L_pres
+  enabled: true
+  att_w: 10.0
+  pres_w: 0.1
+depth_loss:                                     # L_depth: rendered depth vs DA3 on SAM (eroded 3 px)
+  weight: 1.0
+  dir: ${WORK_ROOT}/da3
+  sam_erode: 3
+z_range:                                        # weak root-depth range prior
+  min: 0.1
+  max: 1.0
+  weight: 100.0
+val:                                            # held-out critic loss (12 windows of the training list)
+  n_clips: 12
+  noises: 4
+  ts: [960, 980]
+lr: 3.0e-06
+wd: 0.0
+max_grad_norm: 1.0
+n_frames: 81
+log_every: 10
+seed: 0
+cond_cache_clips: 1400
+latent_cache_clips: 1400
+mano_dir: ${CKPT_ROOT}/mano
+grad_accum_steps: 24                            # 12 labeled + 12 critic windows per update
+max_steps: 9600                                 # micro-steps (400 updates)
+save_every: 1200
+joint_gt:
+  json: splits/train_labeled.json
+  gt_cache: ${WORK_ROOT}/gt_joints_labeled.npz   # computed on the first run
+  per_rank: 12
+  weight: 1.0                                    # lambda_GT
+output_dir: ${WORK_ROOT}/runs/joint_mint

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+runs/
+*.pt
+*.safetensors
+splits/*_cut.json
+splits/*_vidihand.json
