@@ -4,7 +4,9 @@
 
 <div>
     <a href="https://zhexinliang.github.io/" target="_blank">Zhexin Liang</a>&emsp;
-    <!-- TODO: co-authors -->
+    <a href="mailto:yuxi003@ntu.edu.sg" target="_blank">Yuxi Wang</a>&emsp;
+    <a href="mailto:wenqi.ouyang@ntu.edu.sg" target="_blank">Wenqi Ouyang</a>&emsp;
+    <a href="mailto:xingang.pan@ntu.edu.sg" target="_blank">Xingang Pan</a>
 </div>
 <div>
     S-Lab, Nanyang Technological University
@@ -59,7 +61,7 @@ Data, weights and outputs are located through three more variables, used in `con
 export DATA_ROOT=/path/to/datasets      # videos, camera files and (labeled data) GT MANO; splits/ paths are relative to it
 export CKPT_ROOT=/path/to/checkpoints   # see below
 export WORK_ROOT=/path/to/work          # preprocessed inputs and training outputs
-export VIDIHAND_MANO_DIR=$CKPT_ROOT/mano
+export VIDIHAND_MANO_DIR=$CKPT_ROOT        # the folder holding mano/ (MANO_LEFT.pkl, MANO_RIGHT.pkl)
 ```
 
 `$CKPT_ROOT` holds:
@@ -124,7 +126,7 @@ ACE-Ego-Hand features can be cached to save time; otherwise they are computed du
 ```
 python tools/cache_ace_features.py --json splits/train_egodemo_1h.json --out $WORK_ROOT/ace_features \
     --checkpoint $CKPT_ROOT/ace_ego_hand/ace_ego_hand_k.pt --model_root $CKPT_ROOT/ace_ego_hand/Wan2.2-Fun-5B-Control \
-    --caption $CKPT_ROOT/ace_ego_hand/caption_embed.pt --mano $CKPT_ROOT/mano --vae $CKPT_ROOT/ace_ego_hand/Wan2.2_VAE
+    --caption $CKPT_ROOT/ace_ego_hand/caption_embed.pt --mano $CKPT_ROOT --vae $CKPT_ROOT/ace_ego_hand/Wan2.2_VAE
 ```
 
 ViDiHand runs on cut window videos with cached backbone features:
@@ -155,7 +157,7 @@ If you find our work useful for your research, please consider citing the paper:
 ```
 @article{liang2026critichand,
   title={Video Diffusion Models as Critics: Learning 3D Hand Reconstruction from Unlabeled Video},
-  author={Liang, Zhexin and others},
+  author={Liang, Zhexin and Wang, Yuxi and Ouyang, Wenqi and Pan, Xingang},
   journal={arXiv preprint arXiv:XXXX.XXXXX},
   year={2026}
 }
@@ -163,4 +165,4 @@ If you find our work useful for your research, please consider citing the paper:
 
 ### Contact
 
-If you have any questions, please feel free to reach out at `TODO`.
+If you have any questions, please feel free to reach out at `zhexinliang@gmail.com`.

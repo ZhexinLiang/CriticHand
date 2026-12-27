@@ -4,7 +4,7 @@ for windows without a cache, so this only saves time: each training window is se
 predict.py) from the window video. Shard with --shard/--n_shards.
 
   python tools/cache_ace_features.py --json splits/train_egodemo_1h.json --out $WORK_ROOT/ace_features \
-      --checkpoint ace_ego_hand_k.pt --model_root Wan2.2-Fun-5B-Control --caption caption_embed.pt --mano $MANO_DIR --vae Wan2.2_VAE
+      --checkpoint ace_ego_hand_k.pt --model_root Wan2.2-Fun-5B-Control --caption caption_embed.pt --mano <folder holding mano/> --vae Wan2.2_VAE
 """
 import argparse
 import os

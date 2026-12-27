@@ -7,7 +7,7 @@ ace_assets:                                                             # frozen
   checkpoint: ${CKPT_ROOT}/ace_ego_hand/ace_ego_hand_k.pt
   model_root: ${CKPT_ROOT}/ace_ego_hand/Wan2.2-Fun-5B-Control
   caption: ${CKPT_ROOT}/ace_ego_hand/caption_embed.pt
-  mano: ${CKPT_ROOT}/mano
+  mano: ${CKPT_ROOT}                                                     # the folder holding mano/ (smplx.create appends mano/)
   vae: ${CKPT_ROOT}/ace_ego_hand/Wan2.2_VAE
 train_json: splits/train_egodemo_1h.json
 prompt: First-person video from a head-mounted camera. A person's two bare hands work at a table, picking up and manipulating small objects. Realistic indoor scene, natural lighting, natural skin tone, steady camera, sharp details.
