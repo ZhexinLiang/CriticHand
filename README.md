@@ -53,7 +53,7 @@ conda activate critichand
 pip install -r requirements.txt
 
 export VIDEOX_FUN_ROOT=/path/to/VideoX-Fun      # Wan2.2-Fun-A14B-Control (the critic)
-export VIDIHAND_ROOT=/path/to/ViDiHand          # only for ViDiHand (earlier version, see below)
+export VIDIHAND_ROOT=/path/to/ViDiHand          # only for ViDiHand (paper version, see below)
 export ACE_ROOT=/path/to/ACE-Ego-Hand           # only for ACE-Ego-Hand
 export MINT_ROOT=/path/to/MINT                  # only for MINT
 export PYTHONPATH=$MINT_ROOT/model_train:$MINT_ROOT/model_train/_vendor:$PYTHONPATH   # only for MINT
@@ -74,7 +74,7 @@ Third-party code and weights are not included in this repository; get them from 
 - nvdiffrast: `pip install git+https://github.com/NVlabs/nvdiffrast.git`.
 - SAM 3 and Depth-Anything-3 are only needed for the preprocessing of the unlabeled training windows. Install each from its repository (`git clone`, then `pip install -e .`). SAM 3 asks for Python 3.12 and PyTorch 2.7 or higher, so use a separate environment for it.
 - ACE-Ego-Hand: set up its repository as described there, including `third_party/` (VideoX-Fun) and `ckpt/Wan2.2-Fun-5B-Control/`, from which it loads the VAE; `caption_embed.pt` is written by its `scripts/precompute_caption.py`.
-- ViDiHand: the ViDiHand results in the paper were obtained with an earlier version of ViDiHand, which differs from the [official release](https://github.com/NTUYWANG103/ViDiHand) in both code and weights. The ViDiHand configs and trained heads of this repository only work with the earlier version; its weights and inference code (`vidihand-codes.zip`, for `VIDIHAND_ROOT`) are in the [original models](#original-models) folder.
+- ViDiHand: please use the **paper version**, i.e. the version of ViDiHand used in our paper. It is not interchangeable with the current [official release](https://github.com/NTUYWANG103/ViDiHand) (different code and weights), and our ViDiHand configs and trained heads only work with it. Its weights and inference code (`vidihand-codes.zip`, for `VIDIHAND_ROOT`) are in the [original models](#original-models) folder.
 
 Data, weights and outputs are located through four more variables. The first three are used in `configs/` and `splits/`; `VIDIHAND_MANO_DIR` is read by the MANO code:
 
@@ -93,7 +93,7 @@ CKPT_ROOT
 ├── mano                           # MANO_LEFT.pkl, MANO_RIGHT.pkl (https://mano.is.tue.mpg.de)
 ├── ace_ego_hand                   # released ACE-Ego-Hand: ace_ego_hand_k.pt, Wan2.2-Fun-5B-Control, caption_embed.pt, Wan2.2_VAE
 ├── mint                           # released MINT: model.safetensors
-└── vidihand                       # ViDiHand (earlier version, see above): projector.pt, projector_config.yaml
+└── vidihand                       # ViDiHand (paper version, see above): projector.pt, projector_config.yaml
 ```
 
 Each training run uses one GPU and takes about one day on an H200; the peak memory is 84–96 GB depending on the hand model and setting.
@@ -116,7 +116,7 @@ Each folder holds `mp4/rgb_480p/` (videos), `cameras_json/` (per-frame intrinsic
 
 ### Trained weights
 
-The trained heads of the paper are available on [Google Drive](https://drive.google.com/drive/folders/1wzCx40YrUr_zKxomXXXv0bBWEFvVSgps). Each file is named after its config in `configs/` and contains only the head trained by CriticHand; the released model it belongs to (above) is still required. The ViDiHand heads need the earlier ViDiHand version (see [original models](#original-models)).
+The trained heads of the paper are available on [Google Drive](https://drive.google.com/drive/folders/1wzCx40YrUr_zKxomXXXv0bBWEFvVSgps). Each file is named after its config in `configs/` and contains only the head trained by CriticHand; the released model it belongs to (above) is still required. The ViDiHand heads need the paper version of ViDiHand (see [original models](#original-models)).
 
 | Setting | ACE-Ego-Hand | MINT | ViDiHand |
 |---|---|---|---|
