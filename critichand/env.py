@@ -1,7 +1,7 @@
 """Locations of the third-party code CriticHand builds on (cloned separately, see README):
 
   VIDEOX_FUN_ROOT  VideoX-Fun (Wan2.2-Fun-A14B-Control critic)
-  VIDIHAND_ROOT    ViDiHand code (projector, MANO utilities used by every hand model)
+  VIDIHAND_ROOT    ViDiHand code (projector), only for ViDiHand
   ACE_ROOT         ACE-Ego-Hand code (projector, backbone)
   MINT_ROOT        MINT code (hand heads, frozen trunk)
 

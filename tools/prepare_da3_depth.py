@@ -1,5 +1,5 @@
 """Depth-Anything-3 (DA3NESTED-GIANT-LARGE-1.1, metric, with the known intrinsics) of every window of a window list ->
-<out>/<stem>.npz (depth (81, H/2, W/2) float16 metres at half the video resolution, is_metric, K). Used for the hand-free scene of the
+<out>/<stem>.npz (depth (81, H/2, W/2) float16 meters at half the video resolution, is_metric, K). Used for the hand-free scene of the
 control video, its normalization and L_depth. Existing outputs are skipped; shard with --shard/--n_shards.
 
   python tools/prepare_da3_depth.py --json splits/train_egodemo_1h.json --out $WORK_ROOT/da3 --model DA3NESTED-GIANT-LARGE-1.1

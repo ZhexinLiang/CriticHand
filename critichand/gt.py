@@ -68,7 +68,7 @@ def gt_cache(items, path, mano_dir):
 
 
 def joint_loss(J, G, V, K):
-    """L_GT on the GT-valid hands: 10 x L1 camera-space joints + 10 x L1 wrist-relative joints (metres) + 2D reprojection L1 / 100 (px);
+    """L_GT on the GT-valid hands: 10 x L1 camera-space joints + 10 x L1 wrist-relative joints (meters) + 2D reprojection L1 / 100 (px);
     per-coordinate errors capped at 0.5 m / 100 px. J, G (F, 2, 21, 3); V (F, 2) bool; K dict at the native resolution."""
     if V.sum() == 0: return J.sum() * 0
     Jv, Gv = J[V], G[V]

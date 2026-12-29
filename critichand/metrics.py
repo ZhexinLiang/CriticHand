@@ -1,22 +1,24 @@
 """Evaluation metrics (Suppl. E.4).
 
-A prediction of one test video = joints3d (T, 2, 21, 3) camera-space metres (slot 0 = left, slot 1 = right; MANO's 16 joints + the
+A prediction of one test video = joints3d (T, 2, 21, 3) camera-space meters (slot 0 = left, slot 1 = right; MANO's 16 joints + the
 5 fingertip vertices 744, 320, 443, 554, 671) and valid (T, 2) (the hand is claimed). The GT joints are decoded from the GT MANO
 (critichand/gt.py). Per frame and side:
   * a hand is on screen if one of its joints projects inside the image (in front of the camera);
   * each claimed predicted hand is matched to the GT hand with the highest IoU(predicted 2D box, GT 2D box enlarged by 10 %)
     + 0.5 x [same side]; it is a TP if that GT hand has its own side and a positive IoU, else a FP; an unmatched on-screen GT hand
     is a FN (off-screen hands count for nothing);
-  * a missed hand (FN) is replaced by a placeholder: the MANO mean hand with its wrist at 0.5 m on the ray through the image centre.
+  * a missed hand (FN) is replaced by a placeholder: the MANO mean hand with its wrist at 0.5 m on the ray through the image center
+    (except for PA-MPJPE*, see below).
 Metrics (* = with the missed-hand placeholder, over TP + FN hands):
   F1 / FAcc          hand detection F1 over all hands / share of frames without a FP or FN
-  EPE2D*             2D joint error (px) of the on-screen GT joints, capped at the image diagonal
+  EPE2D*             (2D error* in the paper) 2D joint error (px) of the on-screen GT joints, capped at the image diagonal
   MPJPE*             camera-space joint error (mm)
   Wrist3D*           camera-space wrist error (mm)
   MPJPE* (wrist-aligned) / PA-MPJPE*   joint error after aligning the wrists / after a similarity (Procrustes) alignment;
                      a missed hand's PA error is the RMS radius of the GT joints about their centroid
   Root depth         |predicted - GT wrist depth| (mm) of the TP hands
   Jitter             |second difference| (mm) of the predicted joints over runs of 3 consecutive TP frames
+FAcc and Wrist3D* are extra outputs that the paper does not use.
 Samples are pooled over all videos of a dataset (every hand, joint and window counts once).
 """
 import numpy as np

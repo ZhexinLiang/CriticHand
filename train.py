@@ -29,7 +29,7 @@ import yaml
 from critichand.conditioning import attraction_presence, build_frozen_cond, load_sam
 from critichand.critic import A14BCritic, box_unknown_cells, official_mask_latents
 from critichand.data import FeatureWindowData, WindowData, load_items, read_window, stem_of
-from critichand.render import build_mano_and_renderer, control_aa, install_safe_mano, joints_from_pred, OP_TO_BENCH, render_mesh
+from critichand.render import build_mano_and_renderer, control_aa, install_safe_mano, joints_from_pred, OP_TO_MANO21, render_mesh
 
 
 def load_config(path):
@@ -219,7 +219,7 @@ def main():
                 pr = {k: (v.float() if torch.is_tensor(v) else v) for k, v in pr[0].items()}
             G = torch.from_numpy(G).to(device); V = torch.from_numpy(V).to(device)
             L = joint_loss(joints_from_pred(pr, mano)[:n], G, V, K)
-            if ace: L = L + joint_loss(pr["direct_joints_cam"][:n][:, :, OP_TO_BENCH].float(), G, V, K)   # ACE's direct joint head as well
+            if ace: L = L + joint_loss(pr["direct_joints_cam"][:n][:, :, OP_TO_MANO21].float(), G, V, K)   # ACE's direct joint head as well
             return L + F.binary_cross_entropy(pr["exists_2d"][:n].float().clamp(1e-5, 1 - 1e-5), V.float())
 
     # ------------------------------------------------------------------ training

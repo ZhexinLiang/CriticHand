@@ -30,7 +30,7 @@ TIPS = [744, 320, 443, 554, 671]
 
 def mano_joints(pred, mano):
     """Prediction dict -> (F, 2, 21, 3) camera-space joints (MANO16 + 5 tips), numpy."""
-    from vidihand_model.models.mano_utils import rotmat_to_axis_angle
+    from critichand.mano_utils import rotmat_to_axis_angle
     F_ = pred["go"].shape[0]; out = np.zeros((F_, 2, 21, 3), np.float32)
     for k in (0, 1):
         go = rotmat_to_axis_angle(pred["go"][:, k].reshape(F_, 3, 3).float())

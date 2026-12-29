@@ -6,20 +6,20 @@ with slot 0 = left hand, slot 1 = right hand, for smplx MANO (use_pca=False, fla
 """
 import torch
 
-from critichand import env  # noqa: F401  (puts VIDIHAND_ROOT on sys.path)
+from critichand import env  # noqa: F401  (puts the third-party roots on sys.path)
 
-OP_TO_BENCH = [0, 5, 6, 7, 9, 10, 11, 17, 18, 19, 13, 14, 15, 1, 2, 3, 4, 8, 12, 16, 20]   # OpenPose-21 -> MANO16 + 5 tips
+OP_TO_MANO21 = [0, 5, 6, 7, 9, 10, 11, 17, 18, 19, 13, 14, 15, 1, 2, 3, 4, 8, 12, 16, 20]   # OpenPose-21 -> MANO16 + 5 tips
 
 
 # ----------------------------------------------------------------------------------------------------------------------------
 # MANO
 # ----------------------------------------------------------------------------------------------------------------------------
 def mano_forward_batch_full_safe(go_rotmat, hp_rotmat, betas, mano_model):
-    """Singularity-free MANO forward (same outputs as vidihand_model.models.mano_utils.mano_forward_batch_full: joints_21, verts_778).
+    """Singularity-free MANO forward (same outputs as critichand.mano_utils.mano_forward_batch_full: joints_21, verts_778).
     The rotation-matrix -> axis-angle conversion of the global orient explodes near 180 deg; here MANO runs with an identity global
     orient (its pose mean for the global orient is zero, so this is exact) and the rotation is applied around the root joint,
     x' = R (x - J0) + J0, as smplx's kinematic chain does. The finger pose still goes through axis-angle (flat_hand_mean=False)."""
-    from vidihand_model.models.mano_utils import rotmat_to_axis_angle, _MANO_TIP_IDS, _MANO_TO_OP
+    from critichand.mano_utils import rotmat_to_axis_angle, _MANO_TIP_IDS, _MANO_TO_OP
     B = go_rotmat.shape[0]
     R = go_rotmat.reshape(B, 3, 3)
     hp_aa = rotmat_to_axis_angle(hp_rotmat.reshape(B * 15, 3, 3)).reshape(B, 45)
@@ -32,9 +32,10 @@ def mano_forward_batch_full_safe(go_rotmat, hp_rotmat, betas, mano_model):
     return joints_21, verts
 
 
-def install_safe_mano():
-    """Replace vidihand's mano_forward_batch_full by the safe version for every caller (they import it lazily)."""
-    import vidihand_model.models.mano_utils as mu
+def install_safe_mano(mu=None):
+    """Replace mano_forward_batch_full of the module mu (default: critichand.mano_utils) by the safe version for every caller (they
+    import it lazily)."""
+    if mu is None: import critichand.mano_utils as mu
     if getattr(mu, "_safe_installed", False): return
     mu._orig_mano_forward_batch_full = mu.mano_forward_batch_full
     mu.mano_forward_batch_full = mano_forward_batch_full_safe
@@ -43,7 +44,7 @@ def install_safe_mano():
 
 def verts_from_pred(pred, mano, dev):
     """Camera-space vertices (F, 2, 778, 3) of a prediction dict."""
-    from vidihand_model.models.mano_utils import mano_forward_batch_full
+    from critichand.mano_utils import mano_forward_batch_full
     F = pred["go"].shape[0]; V = []
     for k, right in ((0, False), (1, True)):
         _, v = mano_forward_batch_full(pred["go"][:, k].reshape(F, 3, 3).to(dev), pred["hp"][:, k].reshape(F, 15, 3, 3).to(dev),
@@ -54,11 +55,11 @@ def verts_from_pred(pred, mano, dev):
 
 def joints_from_pred(pr, mano):
     """Differentiable camera-space MANO joints (F, 2, 21, 3), order MANO16 + 5 tips."""
-    from vidihand_model.models.mano_utils import mano_forward_batch_full
+    from critichand.mano_utils import mano_forward_batch_full
     F_ = pr["go"].shape[0]; J = []
     for s in (0, 1):
         j, _ = mano_forward_batch_full(pr["go"][:, s].reshape(F_, 3, 3), pr["hp"][:, s], pr["betas"][:, s], mano[s == 1])
-        J.append(j[:, OP_TO_BENCH] + pr["cam_trans"][:, s, None])
+        J.append(j[:, OP_TO_MANO21] + pr["cam_trans"][:, s, None])
     return torch.stack(J, 1)
 
 
@@ -122,7 +123,7 @@ class MeshRenderer:
 def build_mano_and_renderer(device):
     """smplx MANO (left, right) + renderer."""
     import smplx
-    from vidihand_model.models.mano_utils import MANO_CHECKPOINT_DIR
+    from critichand.mano_utils import MANO_CHECKPOINT_DIR
     mano_r = smplx.create(MANO_CHECKPOINT_DIR, model_type="mano", is_rhand=True, use_pca=False, flat_hand_mean=False).to(device).eval()
     mano_l = smplx.create(MANO_CHECKPOINT_DIR, model_type="mano", is_rhand=False, use_pca=False, flat_hand_mean=False).to(device).eval()
     for m in (mano_l, mano_r):
@@ -133,7 +134,7 @@ def build_mano_and_renderer(device):
 
 
 def _project(pred, mano_models, renderer, intrinsics, H, W, silhouette=False, vis=None, dtype=torch.float32):
-    from vidihand_model.models.mano_utils import mano_forward_batch_full
+    from critichand.mano_utils import mano_forward_batch_full
     F, K = pred["go"].shape[0], 2
     go = pred["go"].reshape(F * K, 3, 3); hp = pred["hp"].reshape(F * K, 15, 3, 3)
     bt = pred["betas"].reshape(F * K, 10); ct = pred["cam_trans"].reshape(F * K, 3)

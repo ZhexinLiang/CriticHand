@@ -100,7 +100,7 @@ class MintHands(nn.Module):
 
     def forward(self, frames, K):
         """frames uint8 (N, H0, W0, 3) numpy (native video resolution); K: dict fx, fy, cx, cy at H0 x W0."""
-        from vidihand_model.models.mano_utils import rotmat_to_axis_angle, mano_forward_batch_full
+        from critichand.mano_utils import rotmat_to_axis_angle, mano_forward_batch_full
         from smplx.lbs import batch_rodrigues
         from model_train._vendor.lingbot_map.utils.pose_enc import pose_encoding_to_extri_intri
         N, H0, W0 = frames.shape[:3]; hands, logits, pes = [], [], []

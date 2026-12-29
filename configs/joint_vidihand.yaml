@@ -1,4 +1,4 @@
-# CriticHand: joint, ViDiHand, lambda_GT = 1 (Tab. 1)
+# CriticHand: joint, ViDiHand, lambda_GT = 1 (Tab. 2)
 # ${VAR}: environment variables (README). Paths without a variable are relative to the repository root.
 model: vidihand
 projector_config: ${CKPT_ROOT}/vidihand/projector_config.yaml
@@ -19,7 +19,7 @@ inpaint:                                        # critic mask m: SAM box enlarge
 scene_depth:                                    # frozen per-window conditioning
   sam_dir: ${WORK_ROOT}/sam                     # tools/prepare_sam_masks.py
   da3_dir: ${WORK_ROOT}/da3                     # tools/prepare_da3_depth.py
-  dil: 25                                       # hole of the hand-free scene: SAM dilated 25 px
+  dil: 25                                       # hole of the hand-free scene: SAM dilated ~24 px
   p2_scale: 1.0
 fm_hand_weight:                                 # W: 1 on the hand cells (SAM dilated 15 px), 0.2 on the rest of m
   dil: 15

@@ -7,6 +7,8 @@ never from the current prediction (Sec. 3.2-3.5 and Suppl. D):
   hand     hand cells of the loss weight W: SAM mask dilated hand_dil px, inside m
   missed   hand slots the teacher calls absent but SAM shows (one residual SAM blob per missing slot): the render gate
            (teacher-present | SAM-matched) and the 2D attraction targets (blob centroids)
+The regions (scene, region, hand) can also be taken from the predicted hands, with similar accuracy (Suppl. C.4); finding the missed
+hands uses SAM.
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path

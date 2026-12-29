@@ -9,6 +9,9 @@ from critichand import env  # noqa: F401
 
 def build_vidihand_projector(cfg_path, ckpt_path, device, mano_models_gpu):
     """ViDiHand projector with its released configuration, initialized from ckpt_path (released projector.pt or one of ours)."""
+    import vidihand_model.models.mano_utils as mu
+    from critichand.render import install_safe_mano
+    install_safe_mano(mu)                                                   # the projector calls ViDiHand's own MANO forward
     from vidihand_model.models import TransformerDecoderMANOHeadXAttnHeatmap
     with open(cfg_path) as f:
         cfg = yaml.safe_load(f)

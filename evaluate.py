@@ -3,7 +3,7 @@
   python evaluate.py --data $DATA_ROOT/datasets/egodemo_egopro_standard --pred <dir> [--out metrics.json]
 
 --data: a dataset folder with manifests/split.json (test video ids, file names), mano/ (GT MANO npz) and cameras_json/.
---pred: <video id>.npz per test video with joints3d (T, 2, 21, 3) camera-space metres (left, right; MANO16 + 5 fingertips) and
+--pred: <video id>.npz per test video with joints3d (T, 2, 21, 3) camera-space meters (left, right; MANO16 + 5 fingertips) and
         valid (T, 2) on the GT timeline (optionally source_frame_ids, checked against the GT).
 """
 import argparse
