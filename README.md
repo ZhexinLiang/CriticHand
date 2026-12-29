@@ -17,8 +17,8 @@
         <a href="https://zhexinliang.github.io/CriticHand_page/" target="_blank">
         <img src="https://img.shields.io/badge/🐳-Project%20Page-blue">
         </a>
-        <a href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank">
-        <img src="https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg">
+        <a href="https://arxiv.org/abs/2612.43640" target="_blank">
+        <img src="https://img.shields.io/badge/arXiv-2612.43640-b31b1b.svg">
         </a>
     </h4>
 </div>
@@ -32,7 +32,7 @@
 ## :mega: Updates
 - **2026.12**: Training and inference code released.
 - **2026.12**: [Trained weights](#trained-weights) released.
-- **2026.12**: Paper released on [arXiv](https://arxiv.org/abs/XXXX.XXXXX).
+- **2026.12**: Paper released on [arXiv](https://arxiv.org/abs/2612.43640).
 
 ## :mag: Overview
 
@@ -213,7 +213,7 @@ If you find our work useful for your research, please consider citing the paper:
 @article{liang2026critichand,
   title={Video Diffusion Models as Critics: Learning 3D Hand Reconstruction from Unlabeled Video},
   author={Liang, Zhexin and Wang, Yuxi and Ouyang, Wenqi and Pan, Xingang},
-  journal={arXiv preprint arXiv:XXXX.XXXXX},
+  journal={arXiv preprint arXiv:2612.43640},
   year={2026}
 }
 ```
