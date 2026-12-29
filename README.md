@@ -20,6 +20,7 @@
         <a href="https://arxiv.org/abs/2612.43640" target="_blank">
         <img src="https://img.shields.io/badge/arXiv-2612.43640-b31b1b.svg">
         </a>
+        <img src="https://visitor-badge.laobi.icu/badge?page_id=ZhexinLiang.CriticHand">
     </h4>
 </div>
 
