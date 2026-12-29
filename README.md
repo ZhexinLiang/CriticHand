@@ -73,7 +73,7 @@ Third-party code and weights are not included in this repository; get them from 
 - nvdiffrast: `pip install git+https://github.com/NVlabs/nvdiffrast.git`.
 - SAM 3 and Depth-Anything-3 are only needed for the preprocessing of the unlabeled training windows. Install each from its repository (`git clone`, then `pip install -e .`). SAM 3 asks for Python 3.12 and PyTorch 2.7 or higher, so use a separate environment for it.
 - ACE-Ego-Hand: set up its repository as described there, including `third_party/` (VideoX-Fun) and `ckpt/Wan2.2-Fun-5B-Control/`, from which it loads the VAE; `caption_embed.pt` is written by its `scripts/precompute_caption.py`.
-- ViDiHand: the ViDiHand results in the paper were obtained with an earlier version of ViDiHand, which is not public. The [public release](https://github.com/NTUYWANG103/ViDiHand) differs from it in both code and weights, so the ViDiHand configs and trained heads of this repository do not work with the public release; they are provided for reference.
+- ViDiHand: the ViDiHand results in the paper were obtained with an earlier version of ViDiHand, which differs from the [official release](https://github.com/NTUYWANG103/ViDiHand) in both code and weights. The ViDiHand configs and trained heads of this repository only work with the earlier version; its weights and inference code (`vidihand-codes.zip`, for `VIDIHAND_ROOT`) are in the [original models](#original-models) folder.
 
 Data, weights and outputs are located through four more variables. The first three are used in `configs/` and `splits/`; `VIDIHAND_MANO_DIR` is read by the MANO code:
 
@@ -115,7 +115,7 @@ Each folder holds `mp4/rgb_480p/` (videos), `cameras_json/` (per-frame intrinsic
 
 ### Trained weights
 
-The trained heads of the paper are available on [Google Drive](https://drive.google.com/drive/folders/1wzCx40YrUr_zKxomXXXv0bBWEFvVSgps). Each file is named after its config in `configs/` and contains only the head trained by CriticHand; the released model it belongs to (above) is still required. The ViDiHand heads need the earlier ViDiHand version described [above](#desktop_computer-requirements).
+The trained heads of the paper are available on [Google Drive](https://drive.google.com/drive/folders/1wzCx40YrUr_zKxomXXXv0bBWEFvVSgps). Each file is named after its config in `configs/` and contains only the head trained by CriticHand; the released model it belongs to (above) is still required. The ViDiHand heads need the earlier ViDiHand version (see [original models](#original-models)).
 
 | Setting | ACE-Ego-Hand | MINT | ViDiHand |
 |---|---|---|---|
@@ -125,6 +125,10 @@ The trained heads of the paper are available on [Google Drive](https://drive.goo
 | Joint, λ<sub>GT</sub> = 0.1 | [joint_ace_gtw0.1.pt](https://drive.google.com/file/d/1WWBHUxSVR3cbuetNWqm_hjDBpTet2UAV/view) | – | – |
 
 Pass a file to `predict.py` with `--ckpt`, together with the config of the same name.
+
+### Original models
+
+The unmodified ACE-Ego-Hand, MINT and ViDiHand weights that the paper starts from and compares with are in a separate [Google Drive folder](https://drive.google.com/drive/folders/1w8YCuJZmfWiQ2RiQyzC2F5q1ySGjhWFX), one subfolder per model with the layout of `$CKPT_ROOT`. The ACE-Ego-Hand and MINT files are identical to the official ones. Run them with `predict.py --ckpt released`. They belong to their authors; please follow their licenses.
 
 ## :running_woman: Inference
 
